@@ -1,0 +1,7 @@
+﻿ID,Case,Source locator,Discrepancy,Disposition,Decision
+C01,AF05,"Abstract and conclusion vs Table 5, p.289","50.1 million vs 55,150,265.86 IDR/ha",UNRESOLVED SOURCE,Retain both; table-specific descriptive claim only; no causal income change.
+C02,AF05,Figure 2 p.290 and text p.289,70.45 vs extracted 80.45,RESOLVED EXTRACTION,Use 70.45; 80 is axis tick overlapping label.
+C03,AF03,Methods PDF p.4; Table 5 p.253; results p.254,"FmVFT/FmVGT; FmVT repeated for 7,936,250",PARTIAL,Normalize four-species label to FmVGT; do not assign ambiguous revenue to FmVG.
+C04,AF01,Abstract; Table 4 p.257; Appendix p.267,367.4 vs 458.1 kg/ha,RESOLVED SCOPE,367.4 overall mean; 458.1 subgroup mean at 1253 trees/ha; no proven optimum.
+C05,AF01,Figure 2 and narrative p.249,24.4 vs 24.2 percent,UNRESOLVED SOURCE,Retain both; use 5428.74 ha for area-specific claim; exclude disputed percentage.
+C06,AF05,Methods PDF p.5; abstract and discussion,62.87 classified moderate; methods >60–80 sustainable,UNRESOLVED SOURCE,Retain numerical index; exclude categorical claim pending author clarification.

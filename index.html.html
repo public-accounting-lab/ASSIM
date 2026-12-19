@@ -1,0 +1,1249 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASIM-ISS Research Laboratory — RC3 (Full English Edition)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              950: '#0a291f',
+              900: '#0f3d2e',
+              800: '#174b36',
+              700: '#1e6045',
+              600: '#277857',
+              100: '#e6f0eb',
+              50: '#f4f7f5',
+            },
+            sand: {
+              500: '#c9ad63',
+              400: '#d9c07f',
+              300: '#e6d5a3',
+              100: '#f7f2e3',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f4f7f5;
+      color: #102a21;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .nav-link.active {
+      color: #0f3d2e;
+      background-color: #e6f0eb;
+      border-color: #174b36;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #edf2ef; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb { background: #a8bbb1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #7f9a8c; }
+    /* Toast animation */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-enter { animation: slideUp 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="antialiased selection:bg-sand-300 selection:text-forest-950">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Hero Header -->
+  <header class="bg-gradient-to-br from-forest-950 via-forest-900 to-forest-800 text-white border-b-4 border-sand-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-sand-400/40 text-sand-300 text-xs font-semibold tracking-wider uppercase mb-3">
+            <span class="w-2 h-2 rounded-full bg-sand-400 animate-pulse"></span>
+            Release Candidate 3 (RC3) · Full English Edition · Offline Scientific Engine
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+            ASIM-ISS <span class="text-sand-400 font-semibold">Research Laboratory</span>
+          </h1>
+          <p class="mt-2 text-base sm:text-lg text-emerald-100/90 max-w-2xl">
+            Agricultural Success Integrity Model — Deterministic Gate Logic, Dependency-Constrained Recognition Dynamics (DCRD), Atomic Block Analysis, and Primary Evidence Reconciliation.
+          </p>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 shrink-0">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-3">
+            <div class="text-xs font-medium text-emerald-200 uppercase tracking-wider">Formal Engine</div>
+            <div class="text-2xl font-bold text-white mono mt-0.5">35 <span class="text-xs font-normal text-sand-300">Formulas</span></div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-3">
+            <div class="text-xs font-medium text-emerald-200 uppercase tracking-wider">QA Verification</div>
+            <div id="hero-qa-kpi" class="text-2xl font-bold text-sand-400 mono mt-0.5">45/45 <span class="text-xs font-normal text-emerald-100">Pass</span></div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-3">
+            <div class="text-xs font-medium text-emerald-200 uppercase tracking-wider">Empirical Base</div>
+            <div class="text-2xl font-bold text-white mono mt-0.5">5 <span class="text-xs font-normal text-sand-300">Cases</span></div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-3">
+            <div class="text-xs font-medium text-emerald-200 uppercase tracking-wider">RC3 Register</div>
+            <div class="text-2xl font-bold text-white mono mt-0.5">6 <span class="text-xs font-normal text-sand-300">Items</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Navigation Bar -->
+  <nav id="main-nav" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-emerald-900/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-1.5 overflow-x-auto py-2.5 no-scrollbar">
+        <a href="#cases" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-forest-800 border border-transparent hover:bg-forest-100 transition">01 · Empirical Cases</a>
+        <a href="#measure" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-forest-800 border border-transparent hover:bg-forest-100 transition">02 · Measurement</a>
+        <a href="#recognition" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-forest-800 border border-transparent hover:bg-forest-100 transition">03 · Recognition &amp; DCRD</a>
+        <a href="#atomic" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-forest-800 border border-transparent hover:bg-forest-100 transition">04 · Atomic Block &amp; PNI</a>
+        <a href="#formulas" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-forest-800 border border-transparent hover:bg-forest-100 transition">05 · Formula Lab</a>
+        <a href="#qa" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-forest-800 border border-transparent hover:bg-forest-100 transition">06 · Validation</a>
+        <a href="#repository" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-forest-800 border border-transparent hover:bg-forest-100 transition">07 · Evidence &amp; RC3</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- 01 / Empirical Case Explorer -->
+    <section id="cases" class="scroll-mt-20 bg-white rounded-2xl border border-emerald-900/10 shadow-sm overflow-hidden">
+      <div class="px-6 py-5 border-b border-emerald-900/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-forest-50/60">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-forest-600">Module 01</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-forest-950">Empirical Case Explorer</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="case" class="text-xs font-semibold text-forest-700 sr-only">Select Case</label>
+          <select id="case" class="text-sm font-medium bg-white border border-emerald-900/20 rounded-lg px-3 py-2 text-forest-900 focus:outline-none focus:ring-2 focus:ring-forest-600"></select>
+        </div>
+      </div>
+      <div class="p-6">
+        <div id="case-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mb-5"></div>
+        <div class="bg-sand-100/70 border border-sand-400/50 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-forest-800">Selected Case Summary</div>
+            <p id="caseinfo" class="text-sm text-forest-950 font-medium mt-0.5"></p>
+            <p class="text-xs text-forest-700 mt-1">Selected reported observations; not independent certification. Gate assignments in downstream modules are hypothetical scenarios.</p>
+          </div>
+          <a id="case-doi-link" href="#" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-forest-800 hover:bg-forest-900 text-white text-xs font-semibold transition">
+            Open DOI Source
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / Performance Measurement -->
+    <section id="measure" class="scroll-mt-20 bg-white rounded-2xl border border-emerald-900/10 shadow-sm overflow-hidden">
+      <div class="px-6 py-5 border-b border-emerald-900/10 bg-forest-50/60">
+        <span class="text-xs font-bold uppercase tracking-widest text-forest-600">Module 02 · Formulas F01–F05</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-forest-950">Performance Measurement</h2>
+        <p class="text-sm text-forest-700 mt-1">Compute raw delta, relative percentage change, direction-adjusted achievement, and threshold gate status.</p>
+      </div>
+      <div class="p-6 space-y-6">
+        <!-- Input Controls -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <label class="block">
+            <span class="text-xs font-bold uppercase tracking-wider text-forest-800">Baseline / Comparator</span>
+            <input id="base" type="number" step="any" value="75.63" class="mt-1.5 w-full mono text-sm bg-forest-50/50 border border-emerald-900/20 rounded-xl px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest-600">
+          </label>
+          <label class="block">
+            <span class="text-xs font-bold uppercase tracking-wider text-forest-800">Observed Value</span>
+            <input id="obs" type="number" step="any" value="75.63" class="mt-1.5 w-full mono text-sm bg-forest-50/50 border border-emerald-900/20 rounded-xl px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest-600">
+          </label>
+          <label class="block">
+            <span class="text-xs font-bold uppercase tracking-wider text-forest-800">Optimization Direction</span>
+            <select id="direction" class="mt-1.5 w-full text-sm font-medium bg-forest-50/50 border border-emerald-900/20 rounded-xl px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest-600">
+              <option value="1">Higher is Better (+1)</option>
+              <option value="-1">Lower is Better (-1)</option>
+            </select>
+          </label>
+          <label class="block">
+            <span class="text-xs font-bold uppercase tracking-wider text-forest-800">Threshold (τ)</span>
+            <input id="threshold" type="number" value="0" step="any" class="mt-1.5 w-full mono text-sm bg-forest-50/50 border border-emerald-900/20 rounded-xl px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest-600">
+          </label>
+        </div>
+
+        <!-- Metric Cards -->
+        <div id="measure-cards" class="grid grid-cols-2 md:grid-cols-5 gap-3"></div>
+
+        <!-- Visual Comparison Bar -->
+        <div class="bg-forest-50 rounded-xl p-4 border border-emerald-900/10">
+          <div class="flex items-center justify-between text-xs font-semibold text-forest-800 mb-2">
+            <span>Visual Comparison: Baseline vs. Observed</span>
+            <span id="measure-visual-label" class="mono text-forest-700"></span>
+          </div>
+          <div class="space-y-2.5">
+            <div>
+              <div class="flex justify-between text-[11px] font-medium text-forest-700 mb-1"><span>Baseline</span><span id="bar-base-val" class="mono"></span></div>
+              <div class="w-full h-3 bg-emerald-900/10 rounded-full overflow-hidden">
+                <div id="bar-base" class="h-full bg-slate-500 rounded-full transition-all duration-300" style="width:0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] font-medium text-forest-700 mb-1"><span>Observed</span><span id="bar-obs-val" class="mono"></span></div>
+              <div class="w-full h-3 bg-emerald-900/10 rounded-full overflow-hidden">
+                <div id="bar-obs" class="h-full bg-forest-700 rounded-full transition-all duration-300" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Raw JSON Output -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-forest-700">Measurement JSON Output</span>
+            <button onclick="copyEl('measurement', 'Measurement JSON')" class="text-xs font-semibold text-forest-700 hover:text-forest-950 px-2.5 py-1 rounded bg-forest-100 hover:bg-forest-200 transition">Copy JSON</button>
+          </div>
+          <pre id="measurement" class="mono text-xs bg-forest-950 text-emerald-100 p-4 rounded-xl overflow-auto max-h-52"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / Recognition and DCRD Attribution -->
+    <section id="recognition" class="scroll-mt-20 bg-white rounded-2xl border border-emerald-900/10 shadow-sm overflow-hidden">
+      <div class="px-6 py-5 border-b border-emerald-900/10 bg-forest-50/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-forest-600">Module 03 · Formulas F22, F32–F35</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-forest-950">Recognition &amp; DCRD Attribution</h2>
+          <p class="text-sm text-forest-700 mt-1">Manual gate scenarios. Relevance exclusions require scientific justification outside this computational tool.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="run" class="px-4 py-2 rounded-xl bg-forest-800 hover:bg-forest-900 text-white text-sm font-semibold shadow-sm transition active:scale-[0.98]">Calculate Recognition</button>
+          <button id="export" class="px-4 py-2 rounded-xl bg-sand-400 hover:bg-sand-500 text-forest-950 text-sm font-semibold shadow-sm transition active:scale-[0.98]">Export JSON</button>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Gate Matrix Table -->
+          <div class="lg:col-span-7 overflow-x-auto border border-emerald-900/15 rounded-xl">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-forest-900 text-white text-xs uppercase tracking-wider">
+                <tr>
+                  <th class="px-4 py-3 font-semibold">Idx</th>
+                  <th class="px-4 py-3 font-semibold">Integrity Gate</th>
+                  <th class="px-4 py-3 font-semibold text-center">Relevant</th>
+                  <th class="px-4 py-3 font-semibold">Initial State</th>
+                  <th class="px-4 py-3 font-semibold">Final State</th>
+                </tr>
+              </thead>
+              <tbody id="gates" class="divide-y divide-emerald-900/10"></tbody>
+            </table>
+          </div>
+
+          <!-- Dependency Edges & Summary -->
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <div class="bg-forest-50 border border-emerald-900/10 rounded-xl p-4">
+              <label for="edges" class="block text-xs font-bold uppercase tracking-wider text-forest-800 mb-1.5">
+                Precedence Dependencies (JSON Pairs, 0-based indices)
+              </label>
+              <textarea id="edges" class="w-full mono text-sm bg-white border border-emerald-900/20 rounded-lg p-3 h-20 focus:outline-none focus:ring-2 focus:ring-forest-600">[[1,4]]</textarea>
+              <p class="text-[11px] text-forest-700 mt-1.5">Example: <span class="mono font-semibold">[[1,4]]</span> means Gate 1 (Evidence integrity) must update before Gate 4 (Temporal validity).</p>
+            </div>
+
+            <!-- Recognition State Badges -->
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-white border border-emerald-900/15 rounded-xl p-3.5 text-center shadow-sm">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-forest-600">Initial (F22)</div>
+                <div id="badge-initial" class="mt-1.5 inline-block px-3 py-1 rounded-full text-xs font-bold mono">-</div>
+              </div>
+              <div class="bg-white border border-emerald-900/15 rounded-xl p-3.5 text-center shadow-sm">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-forest-600">Final (F22)</div>
+                <div id="badge-final" class="mt-1.5 inline-block px-3 py-1 rounded-full text-xs font-bold mono">-</div>
+              </div>
+            </div>
+
+            <!-- Conservation Badge -->
+            <div id="conservation-banner" class="rounded-xl p-3.5 border flex items-center justify-between text-xs font-semibold">
+              <span>F35 Attribution Conservation Check</span>
+              <span id="badge-conservation" class="mono px-2.5 py-0.5 rounded-full">-</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual DCRD Attribution Chart -->
+        <div id="dcrd-chart-wrap" class="bg-forest-50 border border-emerald-900/10 rounded-xl p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="text-sm font-bold text-forest-950">Per-Gate DCRD Attribution Breakdown</h3>
+            <div class="flex items-center gap-3 text-[11px] font-semibold">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-600"></span>VERIFIED (F32)</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-600"></span>REJECTED (F33)</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>UNKNOWN</span>
+            </div>
+          </div>
+          <div id="dcrd-bars" class="space-y-3"></div>
+        </div>
+
+        <!-- JSON Output -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-forest-700">Recognition &amp; DCRD Result JSON</span>
+            <button onclick="copyEl('recognitionResult', 'Recognition JSON')" class="text-xs font-semibold text-forest-700 hover:text-forest-950 px-2.5 py-1 rounded bg-forest-100 hover:bg-forest-200 transition">Copy JSON</button>
+          </div>
+          <pre id="recognitionResult" class="mono text-xs bg-forest-950 text-emerald-100 p-4 rounded-xl overflow-auto max-h-64"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / Atomic Block & PNI Laboratory -->
+    <section id="atomic" class="scroll-mt-20 bg-white rounded-2xl border border-emerald-900/10 shadow-sm overflow-hidden">
+      <div class="px-6 py-5 border-b border-emerald-900/10 bg-forest-50/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-forest-600">Module 04 · Simultaneous Update Extension</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-forest-950">Atomic Block &amp; PNI Laboratory</h2>
+          <p class="text-sm text-forest-700 mt-1">Atomic updates require explicit authorization. Attribution is reported per block, not per member. PNI is conditional on declared precedence.</p>
+        </div>
+        <button id="atomicRun" class="px-4 py-2 rounded-xl bg-forest-800 hover:bg-forest-900 text-white text-sm font-semibold shadow-sm transition active:scale-[0.98] shrink-0">Evaluate Atomic DCRD</button>
+      </div>
+      <div class="p-6 space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+          <div class="md:col-span-6">
+            <label for="atomicGroups" class="block text-xs font-bold uppercase tracking-wider text-forest-800 mb-1.5">Atomic Groups (JSON array of index arrays, min length 2)</label>
+            <input id="atomicGroups" value="[[1,4]]" class="w-full mono text-sm bg-forest-50/50 border border-emerald-900/20 rounded-xl px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest-600">
+          </div>
+          <div class="md:col-span-6">
+            <label class="flex items-center gap-3 p-2.5 rounded-xl bg-sand-100/80 border border-sand-400/50 cursor-pointer select-none">
+              <input type="checkbox" id="atomicAuth" class="w-4 h-4 accent-forest-800 rounded">
+              <span class="text-sm font-semibold text-forest-950">Authorize simultaneous atomic updates</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="atomic-summary-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-3 hidden"></div>
+
+        <div class="bg-amber-50 border border-amber-300/70 rounded-xl p-3.5 text-xs text-amber-950 flex gap-2.5 items-start">
+          <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <div><strong>Methodological Limitation:</strong> Precedence-Normalized Impact (PNI) checks declared update precedence only; substantive counterfactual feasibility requires independent empirical evidence. This module inherits the gate states and dependency edges configured in Module 03.</div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-forest-700">Atomic DCRD &amp; PNI Output JSON</span>
+            <button onclick="copyEl('atomicResult', 'Atomic DCRD JSON')" class="text-xs font-semibold text-forest-700 hover:text-forest-950 px-2.5 py-1 rounded bg-forest-100 hover:bg-forest-200 transition">Copy JSON</button>
+          </div>
+          <pre id="atomicResult" class="mono text-xs bg-forest-950 text-emerald-100 p-4 rounded-xl overflow-auto max-h-60"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / Individual Formula Laboratory -->
+    <section id="formulas" class="scroll-mt-20 bg-white rounded-2xl border border-emerald-900/10 shadow-sm overflow-hidden">
+      <div class="px-6 py-5 border-b border-emerald-900/10 bg-forest-50/60">
+        <span class="text-xs font-bold uppercase tracking-widest text-forest-600">Module 05 · Complete Formal Library</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-forest-950">Individual Formula Laboratory (F01–F35)</h2>
+        <p class="text-sm text-forest-700 mt-1">Select any of the 35 formal ASIM-ISS functions. Arguments must be provided as valid JSON arrays. Examples auto-populate from reference test vectors.</p>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+          <div class="md:col-span-4">
+            <label for="formula" class="block text-xs font-bold uppercase tracking-wider text-forest-800 mb-1.5">Select Formula</label>
+            <select id="formula" class="w-full mono text-sm font-semibold bg-forest-50/50 border border-emerald-900/20 rounded-xl px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest-600"></select>
+          </div>
+          <div class="md:col-span-8 flex items-end">
+            <div class="w-full bg-forest-50 border border-emerald-900/10 rounded-xl px-4 py-2.5 text-sm text-forest-900">
+              <span class="text-xs font-bold uppercase tracking-wider text-forest-600 block mb-0.5">Formula Specification</span>
+              <span id="formula-desc" class="font-medium"></span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label for="args" class="block text-xs font-bold uppercase tracking-wider text-forest-800 mb-1.5">Arguments (JSON Array)</label>
+          <textarea id="args" class="w-full mono text-sm bg-forest-50/50 border border-emerald-900/20 rounded-xl p-3.5 h-24 focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest-600"></textarea>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button id="eval" class="px-5 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-900 text-white text-sm font-semibold shadow-sm transition active:scale-[0.98]">Evaluate Formula</button>
+          <button onclick="copyEl('formulaResult', 'Formula Result')" class="px-4 py-2.5 rounded-xl bg-forest-100 hover:bg-forest-200 text-forest-900 text-sm font-semibold transition">Copy Result</button>
+        </div>
+
+        <pre id="formulaResult" class="mono text-sm bg-forest-950 text-sand-300 p-4 rounded-xl overflow-auto max-h-48"></pre>
+      </div>
+    </section>
+
+    <!-- 06 / Computational Validation -->
+    <section id="qa" class="scroll-mt-20 bg-white rounded-2xl border border-emerald-900/10 shadow-sm overflow-hidden">
+      <div class="px-6 py-5 border-b border-emerald-900/10 bg-forest-50/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-forest-600">Module 06 · Deterministic QA Suite</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-forest-950">Computational Validation (45 Reference Vectors)</h2>
+          <p class="text-sm text-forest-700 mt-1">Reference vectors are finite verification tests, not full mathematical proofs. Live Excel recalculation and independent expert certification are external to this suite.</p>
+        </div>
+        <button id="test" class="px-4 py-2 rounded-xl bg-forest-800 hover:bg-forest-900 text-white text-sm font-semibold shadow-sm transition active:scale-[0.98] shrink-0">Run Reference Tests</button>
+      </div>
+      <div class="p-6 space-y-5">
+        <div id="qa-banner" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="inline-flex rounded-lg border border-emerald-900/15 bg-forest-50 p-1 text-xs font-semibold">
+            <button data-qa-filter="all" class="qa-filter-btn px-3 py-1 rounded-md bg-white text-forest-900 shadow-sm">All (45)</button>
+            <button data-qa-filter="pass" class="qa-filter-btn px-3 py-1 rounded-md text-forest-700 hover:text-forest-950">Passed</button>
+            <button data-qa-filter="fail" class="qa-filter-btn px-3 py-1 rounded-md text-forest-700 hover:text-forest-950">Failed</button>
+          </div>
+          <span id="qa-visible-count" class="text-xs font-medium text-forest-700"></span>
+        </div>
+
+        <div class="overflow-x-auto max-h-96 border border-emerald-900/15 rounded-xl">
+          <table class="w-full text-xs text-left">
+            <thead class="sticky top-0 bg-forest-900 text-white uppercase tracking-wider">
+              <tr>
+                <th class="px-3 py-2.5">#</th>
+                <th class="px-3 py-2.5">Formula</th>
+                <th class="px-3 py-2.5">Arguments</th>
+                <th class="px-3 py-2.5">Expected</th>
+                <th class="px-3 py-2.5">Actual</th>
+                <th class="px-3 py-2.5 text-center">Status</th>
+              </tr>
+            </thead>
+            <tbody id="qa-table-body" class="divide-y divide-emerald-900/10 mono"></tbody>
+          </table>
+        </div>
+
+        <pre id="qaResult" class="hidden"></pre>
+      </div>
+    </section>
+
+    <!-- 07 / Evidence Repository & RC3 Reconciliation -->
+    <section id="repository" class="scroll-mt-20 bg-white rounded-2xl border border-emerald-900/10 shadow-sm overflow-hidden">
+      <div class="px-6 py-5 border-b border-emerald-900/10 bg-forest-50/60">
+        <span class="text-xs font-bold uppercase tracking-widest text-forest-600">Module 07 · Audit Trail &amp; Source Snapshots</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-forest-950">Evidence Repository &amp; RC3 Reconciliation</h2>
+        <p class="text-sm text-forest-700 mt-1">
+          Workbook snapshot: <strong>ASIM 10.6</strong>. Original Indonesian source labels have been translated cleanly into English scientific terminology for interface consistency, while preserving exact numerical values, IDs, and DOIs. Cached values are not independently recertified.
+        </p>
+      </div>
+
+      <div class="p-6 space-y-8">
+        <!-- Dataset Controls -->
+        <div class="space-y-4">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1">
+              <label class="block">
+                <span class="text-xs font-bold uppercase tracking-wider text-forest-800">Dataset Snapshot</span>
+                <select id="dataset" class="mt-1 w-full text-sm font-semibold bg-forest-50/50 border border-emerald-900/20 rounded-xl px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest-600"></select>
+              </label>
+              <label class="block">
+                <span class="text-xs font-bold uppercase tracking-wider text-forest-800">Search Records</span>
+                <input id="searchdata" type="search" placeholder="Filter by case, indicator, unit, or status..." class="mt-1 w-full text-sm bg-forest-50/50 border border-emerald-900/20 rounded-xl px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest-600">
+              </label>
+            </div>
+            <button id="csv" class="px-4 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-900 text-white text-sm font-semibold shadow-sm transition active:scale-[0.98] shrink-0">
+              Export Table as CSV
+            </button>
+          </div>
+
+          <p id="rowcount" class="text-xs font-semibold text-forest-700"></p>
+
+          <div class="overflow-x-auto max-h-[26rem] border border-emerald-900/15 rounded-xl">
+            <table id="datatable" class="w-full text-xs text-left border-collapse"></table>
+          </div>
+        </div>
+
+        <!-- Primary Evidence Reconciliation — RC3 -->
+        <div class="pt-6 border-t border-emerald-900/10 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold text-forest-950">Primary Evidence Reconciliation — RC3</h3>
+              <p class="text-sm text-forest-700">This register supersedes historical conflict decisions. Unresolved source discrepancies are not certified or silently corrected.</p>
+            </div>
+            <button id="download-reconciliation" class="px-4 py-2 rounded-xl bg-sand-400 hover:bg-sand-500 text-forest-950 text-xs sm:text-sm font-semibold shadow-sm transition active:scale-[0.98] shrink-0">
+              Download reconciliation.csv
+            </button>
+          </div>
+
+          <div class="overflow-x-auto border border-emerald-900/15 rounded-xl">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-forest-900 text-white uppercase tracking-wider">
+                <tr>
+                  <th class="px-3.5 py-3">ID</th>
+                  <th class="px-3.5 py-3">Case</th>
+                  <th class="px-3.5 py-3">Source Locator</th>
+                  <th class="px-3.5 py-3">Discrepancy</th>
+                  <th class="px-3.5 py-3">Disposition</th>
+                  <th class="px-3.5 py-3">RC3 Decision</th>
+                </tr>
+              </thead>
+              <tbody id="reconciliation-body" class="divide-y divide-emerald-900/10"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Supplementary Materials -->
+        <div class="bg-forest-50 border border-emerald-900/10 rounded-xl p-5">
+          <h3 class="text-sm font-bold text-forest-950 mb-2">Supplementary Workbook Archive</h3>
+          <div class="flex flex-wrap gap-2 text-xs font-semibold">
+            <a href="ASIM_10_6_Validation.xlsx" class="px-3 py-1.5 rounded-lg bg-forest-800 text-white hover:bg-forest-900 transition">Master Workbook (ASIM 10.6)</a>
+            <a href="ASIM_Appendix_I.xlsx" class="px-3 py-1.5 rounded-lg bg-white border border-emerald-900/15 text-forest-800 hover:bg-forest-100 transition">Appendix I</a>
+            <a href="ASIM_Appendix_II.xlsx" class="px-3 py-1.5 rounded-lg bg-white border border-emerald-900/15 text-forest-800 hover:bg-forest-100 transition">Appendix II</a>
+            <a href="ASIM_Appendix_III.xlsx" class="px-3 py-1.5 rounded-lg bg-white border border-emerald-900/15 text-forest-800 hover:bg-forest-100 transition">Appendix III</a>
+            <a href="ASIM_Appendix_IV.xlsx" class="px-3 py-1.5 rounded-lg bg-white border border-emerald-900/15 text-forest-800 hover:bg-forest-100 transition">Appendix IV</a>
+            <a href="ASIM_Appendix_V.xlsx" class="px-3 py-1.5 rounded-lg bg-white border border-emerald-900/15 text-forest-800 hover:bg-forest-100 transition">Appendix V</a>
+          </div>
+          <p class="text-[11px] text-forest-700 mt-2">Appendices are summary workbooks; consult the master workbook for full historical calculation sheets. Links resolve when deployed alongside the RC3 archive bundle.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-forest-950 text-emerald-100/80 border-t border-emerald-900 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+      <div><strong class="text-white">ASIM-ISS Research Laboratory</strong> · Release Candidate 3 (RC3) · Full English Edition</div>
+      <div class="mono text-sand-300">100% Offline Engine · 35 Formulas · 45 Reference Tests</div>
+    </div>
+  </footer>
+
+  <!-- EXACT MATHEMATICAL ENGINE (VERBATIM) -->
+  <script>
+const U='U', Z='UNDEFINED', I='INVALID', V='VERIFIED', J='REJECTED', W='UNKNOWN';
+const num=x=>typeof x==='number'&&Number.isFinite(x), gate=x=>['0','1','U'].includes(x), and=a=>!a.length?U:a.some(x=>!gate(x))?I:a.includes('0')?'0':a.includes(U)?U:'1';
+const unique=a=>[...new Set(a)]; const ratio=(a,b)=>unique(b).length?100*unique(b).filter(x=>a.includes(x)).length/unique(b).length:Z;
+const F={};
+F.F01=(x,b)=>num(x)&&num(b)?x-b:U;
+F.F02=(x,b)=>!num(x)||!num(b)?U:b===0?Z:100*(x-b)/Math.abs(b);
+F.F03=(x,b,d)=>num(F.F01(x,b))&&[1,-1].includes(d)?d*(x-b):U;
+F.F04=(x,b,d)=>{let r=F.F02(x,b);return num(r)?([1,-1].includes(d)?d*r:U):r};
+F.F05=(a,t)=>num(a)&&num(t)?a>=t?'1':'0':U;
+F.F06=(x,l,h)=>[x,l,h].every(num)&&l<=h?x>=l&&x<=h?'1':'0':U;
+F.F07=(l,h,m)=>[l,h,m].every(num)&&l<=h&&m>=0?l>=-m?'1':h< -m?'0':U:U;
+F.F08=and; F.F09=a=>a.length===4?and(a):I; F.F10=a=>and(a)==='1'?'1':U; F.F11=ratio;
+F.F12=x=>gate(x)?x:U; F.F13=(a,justified=false)=>!a.length?justified?'0':U:a.some(x=>!gate(x))?I:a.includes('1')?'1':a.includes(U)?U:'0';
+F.F14=x=>x==='1'?'0':x==='0'?'1':U;
+F.F15=(...a)=>a.length===5?a:I; F.F16=(a,b,h=false)=>a==null||b==null||a===U||b===U?U:a===b||h?'1':'0'; F.F17=and;
+F.F18=ratio; F.F19=and; F.F20=(a,b)=>num(a)&&num(b)?Math.sign(a)*Math.sign(b)===-1?'1':'0':U;
+F.F21=(...a)=>a.length===5&&a.every(gate)?a:I;
+F.F22=(a,m)=>a.length!==5||m.length!==5||!m.every(x=>typeof x==='boolean')||!m.some(Boolean)||!a.every(gate)?I:({1:V,0:J,U:W})[and(a.filter((_,i)=>m[i]))];
+const states=[V,J,W]; for(let i=0;i<3;i++){F['F'+(23+i)]=r=>states.includes(r)?Number(r===states[i]):I;F['F'+(27+i)]=(a,b)=>states.includes(a)&&states.includes(b)?Number(b===states[i])-Number(a===states[i]):I;}
+F.F26=(a,b)=>states.includes(a)&&states.includes(b)?[a,b]:I;
+F.F30=(a,b,s)=>a.map((x,i)=>s.includes(i)?b[i]:x); F.F31=(g,m,k)=>states.includes(k)&&states.includes(F.F22(g,m))?Number(F.F22(g,m)===k):I;
+const perm=a=>a.length?a.flatMap((x,i)=>perm(a.filter((_,j)=>j!==i)).map(p=>[x,...p])):[[]];
+function attribution(a,b,m,edges=[]){if(F.F22(a,m)===I||F.F22(b,m)===I)return I;let ids=[0,1,2,3,4].filter(i=>m[i]);if(edges.some(e=>e.length!==2||!ids.includes(e[0])||!ids.includes(e[1])||e[0]===e[1]))return I;let ps=perm(ids).filter(p=>edges.every(([i,j])=>p.indexOf(i)<p.indexOf(j)));if(!ps.length)return Z;let sums=Array.from({length:5},()=>[0,0,0]);for(let p of ps){let g=a.slice(),old=F.F22(g,m);for(let j of p){g[j]=b[j];let next=F.F22(g,m);states.forEach((k,i)=>sums[j][i]+=Number(next===k)-Number(old===k));old=next}}return {paths:ps.length,values:sums.map(r=>r.map(x=>x/ps.length))}}
+F.F32=(a,b,m,e=[])=>{let r=attribution(a,b,m,e);return typeof r==='string'?r:r.values.map(x=>x[0])}; F.F33=(a,b,m,e=[])=>{let r=attribution(a,b,m,e);return typeof r==='string'?r:r.values.map(x=>x[1])}; F.F34=(v,j)=>Array.isArray(v)&&Array.isArray(j)&&v.length===j.length&&v.every(num)&&j.every(num)?v.map((x,i)=>-x-j[i]):Z;
+F.F35=(a,b,m,e=[])=>{let r=attribution(a,b,m,e);return typeof r==='string'?r:states.every((k,i)=>Math.abs(r.values.reduce((s,x)=>s+x[i],0)-(Number(F.F22(b,m)===k)-Number(F.F22(a,m)===k)))<1e-9)};
+if(typeof module!=='undefined')module.exports={F,attribution};
+function atomicDCRD(a,b,m,edges=[],blocks=[],authorized=false){
+ if(F.F22(a,m)===I||F.F22(b,m)===I||!Array.isArray(blocks)||!Array.isArray(edges))return I;
+ let ids=[0,1,2,3,4].filter(i=>m[i]),flat=blocks.flat();
+ if((blocks.length&&!authorized)||blocks.some(g=>!Array.isArray(g)||g.length<2)||new Set(flat).size!==flat.length||flat.some(i=>!ids.includes(i))||edges.some(e=>!Array.isArray(e)||e.length!==2||!ids.includes(e[0])||!ids.includes(e[1])||e[0]===e[1]))return I;
+ let groups=[...blocks,...ids.filter(i=>!flat.includes(i)).map(i=>[i])],owner=i=>groups.findIndex(g=>g.includes(i));
+ let es=edges.map(([i,j])=>[owner(i),owner(j)]).filter(([i,j])=>i!==j), ps=perm(groups.map((_,i)=>i)).filter(p=>es.every(([i,j])=>p.indexOf(i)<p.indexOf(j)));
+ if(!ps.length)return Z;
+ let sums=groups.map(()=>[0,0,0]);for(let p of ps){let g=a.slice(),old=F.F22(g,m);for(let j of p){groups[j].forEach(i=>g[i]=b[i]);let next=F.F22(g,m);states.forEach((k,i)=>sums[j][i]+=Number(next===k)-Number(old===k));old=next}}
+ let pni=groups.map((group,j)=>{if(F.F22(b,m)!==V)return Z;let rolled=b.slice();group.forEach(i=>rolled[i]=a[i]);let changed=groups.map(g=>g.some(i=>a[i]!==b[i]));if(es.some(([i,k])=>i===j&&changed[i]&&changed[k]))return Z;return 1-Number(F.F22(rolled,m)===V)});
+ return {groups,paths:ps.length,values:sums.map(r=>r.map(x=>x/ps.length)),pni,conservation:states.every((k,i)=>sums.reduce((s,r)=>s+r[i],0)===ps.length*(Number(F.F22(b,m)===k)-Number(F.F22(a,m)===k))),limitation:'PNI checks declared update precedence only; substantive counterfactual feasibility requires independent evidence.'};
+}
+if(typeof module!=='undefined')module.exports.atomicDCRD=atomicDCRD;
+
+const tests=[
+  {formula:"F01",args:[5,5],expected:0,actual:0,passed:true},
+  {formula:"F01",args:[null,5],expected:"U",actual:"U",passed:true},
+  {formula:"F02",args:[6,5],expected:20,actual:20,passed:true},
+  {formula:"F02",args:[0,0],expected:"UNDEFINED",actual:"UNDEFINED",passed:true},
+  {formula:"F03",args:[3,5,-1],expected:2,actual:2,passed:true},
+  {formula:"F04",args:[3,5,-1],expected:40,actual:40,passed:true},
+  {formula:"F05",args:[0,0],expected:"1",actual:"1",passed:true},
+  {formula:"F05",args:[-1,0],expected:"0",actual:"0",passed:true},
+  {formula:"F06",args:[2,1,2],expected:"1",actual:"1",passed:true},
+  {formula:"F06",args:[2,3,1],expected:"U",actual:"U",passed:true},
+  {formula:"F07",args:[-1,2,1],expected:"1",actual:"1",passed:true},
+  {formula:"F07",args:[-2,0,1],expected:"U",actual:"U",passed:true},
+  {formula:"F07",args:[-3,-2,1],expected:"0",actual:"0",passed:true},
+  {formula:"F08",args:[["1","U"]],expected:"U",actual:"U",passed:true},
+  {formula:"F09",args:[["1","1","1","1"]],expected:"1",actual:"1",passed:true},
+  {formula:"F10",args:[["1","0"]],expected:"U",actual:"U",passed:true},
+  {formula:"F11",args:[["a","a"],["a","b"]],expected:50,actual:50,passed:true},
+  {formula:"F12",args:["1"],expected:"1",actual:"1",passed:true},
+  {formula:"F13",args:[["U","1"]],expected:"1",actual:"1",passed:true},
+  {formula:"F13",args:[[]],expected:"U",actual:"U",passed:true},
+  {formula:"F14",args:["1"],expected:"0",actual:"0",passed:true},
+  {formula:"F15",args:["unit","site","crop","method","scope"],expected:["unit","site","crop","method","scope"],actual:["unit","site","crop","method","scope"],passed:true},
+  {formula:"F16",args:["a","b"],expected:"0",actual:"0",passed:true},
+  {formula:"F17",args:[["1","0"]],expected:"0",actual:"0",passed:true},
+  {formula:"F18",args:[[2020,2020],[2020,2021]],expected:50,actual:50,passed:true},
+  {formula:"F19",args:[["1","U"]],expected:"U",actual:"U",passed:true},
+  {formula:"F20",args:[-2,3],expected:"1",actual:"1",passed:true},
+  {formula:"F21",args:["1","1","1","1","1"],expected:["1","1","1","1","1"],actual:["1","1","1","1","1"],passed:true},
+  {formula:"F22",args:[["1","U","1","1","U"],[true,true,true,true,true]],expected:"UNKNOWN",actual:"UNKNOWN",passed:true},
+  {formula:"F22",args:[["1","U","1","1","U"],[false,false,false,false,false]],expected:"INVALID",actual:"INVALID",passed:true},
+  {formula:"F23",args:["VERIFIED"],expected:1,actual:1,passed:true},
+  {formula:"F24",args:["REJECTED"],expected:1,actual:1,passed:true},
+  {formula:"F25",args:["INVALID"],expected:"INVALID",actual:"INVALID",passed:true},
+  {formula:"F26",args:["UNKNOWN","VERIFIED"],expected:["UNKNOWN","VERIFIED"],actual:["UNKNOWN","VERIFIED"],passed:true},
+  {formula:"F27",args:["UNKNOWN","VERIFIED"],expected:1,actual:1,passed:true},
+  {formula:"F28",args:["UNKNOWN","VERIFIED"],expected:0,actual:0,passed:true},
+  {formula:"F29",args:["UNKNOWN","VERIFIED"],expected:-1,actual:-1,passed:true},
+  {formula:"F30",args:[["1","U","1","1","U"],["1","1","1","1","1"],[1]],expected:["1","1","1","1","U"],actual:["1","1","1","1","U"],passed:true},
+  {formula:"F31",args:[["1","1","1","1","1"],[true,true,true,true,true],"VERIFIED"],expected:1,actual:1,passed:true},
+  {formula:"F32",args:[["1","U","1","1","U"],["1","1","1","1","1"],[true,true,true,true,true]],expected:[0,0.5,0,0,0.5],actual:[0,0.5,0,0,0.5],passed:true},
+  {formula:"F32",args:[["1","U","1","1","U"],["1","1","1","1","1"],[true,true,true,true,true],[[1,4]]],expected:[0,0,0,0,1],actual:[0,0,0,0,1],passed:true},
+  {formula:"F33",args:[["1","U","1","1","U"],["1","1","1","1","1"],[true,true,true,true,true]],expected:[0,0,0,0,0],actual:[0,0,0,0,0],passed:true},
+  {formula:"F34",args:[[0,0.5,0,0,0.5],[0,0,0,0,0]],expected:[0,-0.5,0,0,-0.5],actual:[0,-0.5,0,0,-0.5],passed:true},
+  {formula:"F35",args:[["1","U","1","1","U"],["1","1","1","1","1"],[true,true,true,true,true]],expected:true,actual:true,passed:true},
+  {formula:"F35",args:[["1","U","1","1","U"],["1","1","1","1","1"],[true,true,true,true,true],[[1,4],[4,1]]],expected:"UNDEFINED",actual:"UNDEFINED",passed:true}
+];
+  </script>
+
+  <!-- UI DATA, TRANSLATED REPOSITORY, & INTERACTIVITY -->
+  <script>
+    // Helper utilities
+    const $ = id => document.getElementById(id);
+    const show = (id, v) => { $(id).textContent = JSON.stringify(v, null, 2); };
+
+    function toast(msg, type = 'success') {
+      const el = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-rose-800 text-white border-rose-600'
+        : 'bg-forest-900 text-white border-sand-400';
+      el.className = `toast-enter pointer-events-auto px-4 py-2.5 rounded-xl border shadow-lg text-xs font-semibold flex items-center gap-2 ${colors}`;
+      el.textContent = msg;
+      $('toast-container').appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 260); }, 2400);
+    }
+
+    function copyEl(id, label) {
+      const text = $(id).textContent;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        toast(`Copied ${label} to clipboard.`);
+      } catch (e) {
+        toast('Copy failed.', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Formula Descriptions
+    const formulaDescriptions = {
+      F01: 'Raw arithmetic delta: observed minus baseline (x − b).',
+      F02: 'Relative percentage change: 100 × (x − b) / |b|.',
+      F03: 'Direction-adjusted delta: d × (x − b), where d ∈ {+1, −1}.',
+      F04: 'Direction-adjusted relative percentage change.',
+      F05: 'Threshold gate check: 1 if value ≥ threshold, else 0.',
+      F06: 'Closed-interval containment check: l ≤ x ≤ h.',
+      F07: 'Interval vs. negative tolerance margin gate.',
+      F08: 'Three-valued Kleene logical AND across a gate vector.',
+      F09: 'Four-gate mandatory Kleene AND conjunction.',
+      F10: 'Strict verification gate: 1 only if all elements pass, else U.',
+      F11: 'Unique coverage ratio (%) of elements in set B found in set A.',
+      F12: 'Gate identity / validation pass-through (0, 1, or U).',
+      F13: 'Three-valued logical OR with optional justified-empty flag.',
+      F14: 'Three-valued logical NOT (1↔0, U→U).',
+      F15: '5-tuple system boundary descriptor constructor.',
+      F16: 'Pairwise boundary compatibility check with optional harmonization.',
+      F17: 'Conjunctive evidence-integrity gate (Kleene AND).',
+      F18: 'Temporal coverage ratio (%) between observed and required years.',
+      F19: 'Conjunctive temporal-validity gate (Kleene AND).',
+      F20: 'Sign-reversal / conflict detector across two numeric values.',
+      F21: '5-gate integrity vector validator (Achievement, Evidence, CF, Boundary, Time).',
+      F22: 'Composite recognition classifier: VERIFIED, REJECTED, or UNKNOWN.',
+      F23: 'Indicator function for VERIFIED recognition state.',
+      F24: 'Indicator function for REJECTED recognition state.',
+      F25: 'Indicator function for UNKNOWN recognition state.',
+      F26: 'Recognition transition state pair [initial, final].',
+      F27: 'Delta indicator for VERIFIED state (final − initial).',
+      F28: 'Delta indicator for REJECTED state (final − initial).',
+      F29: 'Delta indicator for UNKNOWN state (final − initial).',
+      F30: 'Selective gate substitution operator on subset indices S.',
+      F31: 'Target-state indicator after evaluating F22 on gated vector.',
+      F32: 'DCRD Shapley-like attribution vector for VERIFIED transition.',
+      F33: 'DCRD Shapley-like attribution vector for REJECTED transition.',
+      F34: 'Derived UNKNOWN attribution vector (−VERIFIED − REJECTED).',
+      F35: 'Conservation law check: sum of attributions equals total state delta.'
+    };
+
+    // Empirical Cases
+    const cases = [
+      ['Murniati et al. (2022)', 'AF01', 'Income contribution: fixed-value simulation', 75.63, 75.63, '10.24259/fs.v6i1.13991'],
+      ['Wiati et al. (2025)', 'AF02', 'Qualitative gender roles; no numeric comparison', null, null, '10.24259/fs.v9i1.35066'],
+      ['Nandini et al. (2023)', 'AF03', 'LER compared with reference value 1', 1, 1.68, '10.24259/fs.v7i2.25752'],
+      ['Ismono et al. (2022)', 'AF04', 'PSM estimate compared with zero', 0, 2628528, '10.55168/ssr2809-6029.2022.2005'],
+      ['Evizal et al. (2026)', 'AF05', 'Different income boundaries; reported total conflicts with abstract', 40437128.29, 55150265.86, '10.36956/rwae.v7i2.2707']
+    ];
+
+    const names = ['Achievement', 'Evidence integrity', 'Critical failure clearance', 'System boundary', 'Temporal validity'];
+
+    const options = v => ['1', 'U', '0'].map(x =>
+      `<option value="${x}" ${x === v ? 'selected' : ''}>${({ 1: '1 · Pass', U: 'U · Unknown', 0: '0 · Fail' })[x]}</option>`
+    ).join('');
+
+    // Populate Case Explorer
+    $('case').innerHTML = cases.map((c, i) => `<option value="${i}">${c[1]} — ${c[0]}</option>`).join('');
+
+    function renderCaseCards(activeIdx) {
+      $('case-cards').innerHTML = cases.map((c, i) => {
+        const active = i === activeIdx;
+        return `
+          <button type="button" onclick="selectCase(${i})" class="text-left p-4 rounded-xl border transition flex flex-col justify-between ${active ? 'bg-forest-900 text-white border-forest-900 shadow-md ring-2 ring-sand-400' : 'bg-forest-50/60 hover:bg-forest-100/70 text-forest-950 border-emerald-900/10'}">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="mono text-[11px] font-bold px-2 py-0.5 rounded ${active ? 'bg-sand-400 text-forest-950' : 'bg-forest-800 text-white'}">${c[1]}</span>
+                <span class="text-[10px] font-medium ${active ? 'text-emerald-200' : 'text-forest-600'}">${c[3] !== null ? 'Numeric' : 'Qualitative'}</span>
+              </div>
+              <div class="text-sm font-bold leading-snug">${c[0]}</div>
+              <p class="text-xs mt-1.5 leading-relaxed ${active ? 'text-emerald-100/90' : 'text-forest-700'}">${c[2]}</p>
+            </div>
+            <div class="mt-3 pt-2 border-t ${active ? 'border-white/15 text-sand-300' : 'border-emerald-900/10 text-forest-700'} text-[11px] font-semibold">
+              ${active ? 'Loaded in Measurement ✓' : 'Load into Measurement →'}
+            </div>
+          </button>`;
+      }).join('');
+    }
+
+    function selectCase(i) {
+      $('case').value = i;
+      choose();
+    }
+
+    // Build Gate Matrix Table
+    $('gates').innerHTML = names.map((n, i) => `
+      <tr class="hover:bg-forest-50/60 transition">
+        <td class="px-4 py-3 mono text-xs font-bold text-forest-600">${i}</td>
+        <td class="px-4 py-3 font-semibold text-forest-950">${n}</td>
+        <td class="px-4 py-3 text-center">
+          <input type="checkbox" id="m${i}" checked aria-label="${n} relevant" class="w-4 h-4 accent-forest-800 rounded cursor-pointer">
+        </td>
+        <td class="px-4 py-3">
+          <select id="a${i}" aria-label="${n} initial" class="w-full text-xs font-semibold bg-white border border-emerald-900/20 rounded-lg px-2.5 py-1.5 mono focus:outline-none focus:ring-2 focus:ring-forest-600">${options(i === 1 || i === 4 ? 'U' : '1')}</select>
+        </td>
+        <td class="px-4 py-3">
+          <select id="b${i}" aria-label="${n} final" class="w-full text-xs font-semibold bg-white border border-emerald-900/20 rounded-lg px-2.5 py-1.5 mono focus:outline-none focus:ring-2 focus:ring-forest-600">${options('1')}</select>
+        </td>
+      </tr>`).join('');
+
+    // Measurement Module
+    function fmtNum(v) {
+      if (typeof v !== 'number') return String(v);
+      if (Math.abs(v) >= 1e5 || (Math.abs(v) > 0 && Math.abs(v) < 0.001)) return v.toLocaleString('en-US', { maximumFractionDigits: 2 });
+      return Number(v.toFixed(4)).toString();
+    }
+
+    function measurement() {
+      let read = id => $(id).value === '' ? null : Number($(id).value);
+      let x = read('obs'), b = read('base'), d = read('direction'), t = read('threshold');
+      let f01 = F.F01(x, b), f02 = F.F02(x, b), f03 = F.F03(x, b, d), f04 = F.F04(x, b, d), f05 = F.F05(f03, t);
+      show('measurement', { F01: f01, F02_percent: f02, F03: f03, F04_percent: f04, F05: f05 });
+
+      const f05Color = f05 === '1' ? 'text-emerald-700 bg-emerald-50 border-emerald-200' : f05 === '0' ? 'text-rose-700 bg-rose-50 border-rose-200' : 'text-amber-800 bg-amber-50 border-amber-200';
+      $('measure-cards').innerHTML = [
+        { k: 'F01 · Delta', v: fmtNum(f01), cls: 'bg-forest-50 border-emerald-900/10 text-forest-950' },
+        { k: 'F02 · Rel %', v: typeof f02 === 'number' ? fmtNum(f02) + '%' : f02, cls: 'bg-forest-50 border-emerald-900/10 text-forest-950' },
+        { k: 'F03 · Dir Delta', v: fmtNum(f03), cls: 'bg-forest-50 border-emerald-900/10 text-forest-950' },
+        { k: 'F04 · Dir %', v: typeof f04 === 'number' ? fmtNum(f04) + '%' : f04, cls: 'bg-forest-50 border-emerald-900/10 text-forest-950' },
+        { k: 'F05 · Gate', v: f05 === '1' ? 'PASS (1)' : f05 === '0' ? 'FAIL (0)' : f05, cls: f05Color }
+      ].map(m => `
+        <div class="rounded-xl border p-3.5 ${m.cls}">
+          <div class="text-[11px] font-bold uppercase tracking-wider opacity-75">${m.k}</div>
+          <div class="text-lg sm:text-xl font-extrabold mono mt-1 truncate" title="${m.v}">${m.v}</div>
+        </div>`).join('');
+
+      // Update visual comparison bars
+      const valid = typeof x === 'number' && typeof b === 'number' && Number.isFinite(x) && Number.isFinite(b);
+      if (valid) {
+        const maxVal = Math.max(Math.abs(x), Math.abs(b), 1);
+        $('bar-base').style.width = `${Math.min(100, (Math.abs(b) / maxVal) * 100)}%`;
+        $('bar-obs').style.width = `${Math.min(100, (Math.abs(x) / maxVal) * 100)}%`;
+        $('bar-base-val').textContent = fmtNum(b);
+        $('bar-obs-val').textContent = fmtNum(x);
+        $('measure-visual-label').textContent = `Δ = ${fmtNum(f01)}`;
+      } else {
+        $('bar-base').style.width = '0%';
+        $('bar-obs').style.width = '0%';
+        $('bar-base-val').textContent = 'N/A';
+        $('bar-obs-val').textContent = 'N/A';
+        $('measure-visual-label').textContent = 'No numeric comparison';
+      }
+    }
+
+    function choose() {
+      const idx = +$('case').value;
+      const c = cases[idx];
+      $('caseinfo').textContent = `${c[1]} (${c[0]}): ${c[2]} | DOI: ${c[5]}`;
+      $('case-doi-link').href = `https://doi.org/${c[5]}`;
+      $('base').value = c[3] ?? '';
+      $('obs').value = c[4] ?? '';
+      renderCaseCards(idx);
+      measurement();
+    }
+
+    $('case').onchange = choose;
+    ['base', 'obs', 'direction', 'threshold'].forEach(id => $(id).oninput = measurement);
+    choose();
+
+    // State badge styling helper
+    function styleStateBadge(el, state) {
+      el.textContent = state;
+      el.className = 'mt-1.5 inline-block px-3 py-1 rounded-full text-xs font-bold mono ';
+      if (state === 'VERIFIED') el.className += 'bg-emerald-100 text-emerald-900 border border-emerald-300';
+      else if (state === 'REJECTED') el.className += 'bg-rose-100 text-rose-900 border border-rose-300';
+      else if (state === 'UNKNOWN') el.className += 'bg-amber-100 text-amber-900 border border-amber-300';
+      else el.className += 'bg-slate-200 text-slate-800 border border-slate-300';
+    }
+
+    // Recognition & DCRD Module
+    let result;
+    function run() {
+      try {
+        let a = names.map((_, i) => $('a' + i).value),
+            b = names.map((_, i) => $('b' + i).value),
+            m = names.map((_, i) => $('m' + i).checked),
+            e = JSON.parse($('edges').value);
+        let init = F.F22(a, m), fin = F.F22(b, m), attr = attribution(a, b, m, e), cons = F.F35(a, b, m, e);
+        result = { initial: init, final: fin, initial_gates: a, final_gates: b, relevance: m, dependencies: e, attribution: attr, conservation: cons };
+        show('recognitionResult', result);
+        styleStateBadge($('badge-initial'), init);
+        styleStateBadge($('badge-final'), fin);
+
+        const banner = $('conservation-banner'), cBadge = $('badge-conservation');
+        if (cons === true) {
+          banner.className = 'rounded-xl p-3.5 border flex items-center justify-between text-xs font-semibold bg-emerald-50 border-emerald-200 text-emerald-900';
+          cBadge.className = 'mono px-2.5 py-0.5 rounded-full bg-emerald-600 text-white';
+          cBadge.textContent = 'CONSERVED (true)';
+        } else {
+          banner.className = 'rounded-xl p-3.5 border flex items-center justify-between text-xs font-semibold bg-amber-50 border-amber-200 text-amber-900';
+          cBadge.className = 'mono px-2.5 py-0.5 rounded-full bg-amber-600 text-white';
+          cBadge.textContent = String(cons);
+        }
+
+        // Render visual DCRD attribution bars
+        if (attr && typeof attr === 'object' && Array.isArray(attr.values)) {
+          $('dcrd-bars').innerHTML = names.map((nm, i) => {
+            const [vv, rj, uk] = attr.values[i];
+            const bar = (val, color) => {
+              const pct = Math.min(100, Math.abs(val) * 100);
+              return `<div class="flex items-center gap-2">
+                <div class="w-full h-2.5 bg-emerald-900/10 rounded-full overflow-hidden">
+                  <div class="h-full ${color} rounded-full transition-all duration-300" style="width:${pct}%"></div>
+                </div>
+                <span class="mono text-[11px] w-12 text-right font-semibold ${val !== 0 ? 'text-forest-950' : 'text-forest-400'}">${val > 0 ? '+' : ''}${val.toFixed(2)}</span>
+              </div>`;
+            };
+            return `<div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center py-1.5 border-b border-emerald-900/5 last:border-0">
+              <div class="md:col-span-4 text-xs font-semibold text-forest-900"><span class="mono text-forest-500 mr-1.5">[${i}]</span>${nm}${!m[i] ? ' <span class="text-[10px] text-rose-600">(Excluded)</span>' : ''}</div>
+              <div class="md:col-span-8 grid grid-cols-3 gap-2">
+                ${bar(vv, 'bg-emerald-600')}
+                ${bar(rj, 'bg-rose-600')}
+                ${bar(uk, 'bg-amber-500')}
+              </div>
+            </div>`;
+          }).join('');
+        } else {
+          $('dcrd-bars').innerHTML = `<div class="text-xs font-semibold text-rose-700 mono">Attribution returned: ${JSON.stringify(attr)}</div>`;
+        }
+      } catch (e) {
+        result = null;
+        show('recognitionResult', { error: e.message });
+        $('dcrd-bars').innerHTML = `<div class="text-xs font-semibold text-rose-700">Input error: ${e.message}</div>`;
+      }
+    }
+
+    $('run').onclick = () => { run(); toast('Recognition & DCRD updated.'); };
+    run();
+
+    $('export').onclick = () => {
+      run();
+      if (!result) return;
+      let a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(result, null, 2)], { type: 'application/json' }));
+      a.download = 'asim-result.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      toast('Exported asim-result.json');
+    };
+
+    // Atomic Block & PNI Module
+    $('atomicRun').onclick = () => {
+      try {
+        let a = names.map((_, i) => $('a' + i).value),
+            b = names.map((_, i) => $('b' + i).value),
+            m = names.map((_, i) => $('m' + i).checked);
+        let res = atomicDCRD(a, b, m, JSON.parse($('edges').value), JSON.parse($('atomicGroups').value), $('atomicAuth').checked);
+        show('atomicResult', res);
+        const cards = $('atomic-summary-cards');
+        if (res && typeof res === 'object') {
+          cards.classList.remove('hidden');
+          cards.innerHTML = `
+            <div class="bg-forest-50 border border-emerald-900/10 rounded-xl p-3.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-forest-600">Valid Update Paths</div>
+              <div class="text-xl font-extrabold mono text-forest-950 mt-0.5">${res.paths}</div>
+            </div>
+            <div class="bg-forest-50 border border-emerald-900/10 rounded-xl p-3.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-forest-600">Block Groups</div>
+              <div class="text-sm font-bold mono text-forest-950 mt-1.5">${JSON.stringify(res.groups)}</div>
+            </div>
+            <div class="bg-forest-50 border border-emerald-900/10 rounded-xl p-3.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-forest-600">PNI Array</div>
+              <div class="text-sm font-bold mono text-forest-950 mt-1.5">${JSON.stringify(res.pni)}</div>
+            </div>`;
+          toast('Atomic DCRD evaluated.');
+        } else {
+          cards.classList.add('hidden');
+          toast(`Atomic evaluation returned: ${res}`, 'error');
+        }
+      } catch (e) {
+        $('atomic-summary-cards').classList.add('hidden');
+        $('atomicResult').textContent = 'INVALID: ' + e.message;
+        toast('Invalid JSON input for atomic groups.', 'error');
+      }
+    };
+
+    // Individual Formula Lab
+    $('formula').innerHTML = Object.keys(F).sort().map(k => `<option value="${k}">${k}</option>`).join('');
+    function example() {
+      const k = $('formula').value;
+      const t = tests.find(t => t.formula === k);
+      $('args').value = JSON.stringify(t ? t.args : []);
+      $('formula-desc').textContent = formulaDescriptions[k] || '';
+    }
+    $('formula').onchange = example;
+    example();
+    $('eval').onclick = () => {
+      try {
+        const res = F[$('formula').value](...JSON.parse($('args').value));
+        show('formulaResult', res);
+        toast(`Evaluated ${$('formula').value}.`);
+      } catch (e) {
+        show('formulaResult', { error: e.message });
+        toast('Formula evaluation error.', 'error');
+      }
+    };
+
+    // Computational Validation Module
+    let qaFilter = 'all';
+    let lastQaRows = [];
+
+    function renderQaTable() {
+      const filtered = lastQaRows.filter(r => qaFilter === 'all' ? true : qaFilter === 'pass' ? r.ok : !r.ok);
+      $('qa-visible-count').textContent = `Showing ${filtered.length} of ${lastQaRows.length} vectors`;
+      $('qa-table-body').innerHTML = filtered.map(r => `
+        <tr class="hover:bg-forest-50/70">
+          <td class="px-3 py-2 text-forest-500">${r.idx}</td>
+          <td class="px-3 py-2 font-bold text-forest-900">${r.formula}</td>
+          <td class="px-3 py-2 text-slate-700 max-w-xs truncate" title='${JSON.stringify(r.args)}'>${JSON.stringify(r.args)}</td>
+          <td class="px-3 py-2 text-slate-700">${JSON.stringify(r.expected)}</td>
+          <td class="px-3 py-2 text-slate-900">${JSON.stringify(r.actual)}</td>
+          <td class="px-3 py-2 text-center">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.ok ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${r.ok ? 'PASS' : 'FAIL'}</span>
+          </td>
+        </tr>`).join('');
+    }
+
+    function qa() {
+      lastQaRows = tests.map((t, i) => {
+        const actual = F[t.formula](...t.args);
+        const ok = JSON.stringify(actual) === JSON.stringify(t.expected);
+        return { idx: i + 1, formula: t.formula, args: t.args, expected: t.expected, actual, ok };
+      });
+      const passed = lastQaRows.filter(r => r.ok).length;
+      const coverage = new Set(tests.map(t => t.formula)).size;
+      show('qaResult', { passed, total: tests.length, formula_coverage: coverage });
+      $('hero-qa-kpi').innerHTML = `${passed}/${tests.length} <span class="text-xs font-normal text-emerald-100">Pass</span>`;
+      $('qa-banner').innerHTML = `
+        <div class="rounded-xl p-4 border ${passed === tests.length ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}">
+          <div class="text-xs font-bold uppercase tracking-wider opacity-75">Reference Tests Passed</div>
+          <div class="text-2xl font-extrabold mono mt-0.5">${passed} / ${tests.length}</div>
+        </div>
+        <div class="rounded-xl p-4 border bg-forest-50 border-emerald-900/10 text-forest-950">
+          <div class="text-xs font-bold uppercase tracking-wider text-forest-600">Formula Coverage</div>
+          <div class="text-2xl font-extrabold mono mt-0.5">${coverage} / 35</div>
+        </div>
+        <div class="rounded-xl p-4 border bg-sand-100/70 border-sand-400/50 text-forest-950">
+          <div class="text-xs font-bold uppercase tracking-wider text-forest-700">Engine Integrity</div>
+          <div class="text-2xl font-extrabold mono mt-0.5">${passed === tests.length ? 'VERIFIED' : 'CHECK'}</div>
+        </div>`;
+      renderQaTable();
+    }
+
+    document.querySelectorAll('.qa-filter-btn').forEach(btn => {
+      btn.onclick = () => {
+        qaFilter = btn.dataset.qaFilter;
+        document.querySelectorAll('.qa-filter-btn').forEach(b => {
+          b.className = 'qa-filter-btn px-3 py-1 rounded-md text-forest-700 hover:text-forest-950';
+        });
+        btn.className = 'qa-filter-btn px-3 py-1 rounded-md bg-white text-forest-900 shadow-sm';
+        renderQaTable();
+      };
+    });
+
+    $('test').onclick = () => { qa(); toast('Executed all 45 reference test vectors.'); };
+    qa();
+
+    // Evidence Repository (Fully Translated to English, Exact Values/IDs/DOIs Preserved)
+    const repository = {
+      "Master_105": [
+        ["Case", "Locator", "Indicator", "Unit", "Baseline / Comparator", "Observation", "Direction", "Interpretation Boundary", "F01 Delta", "F02 %", "F03 Dir", "F04 % Dir", "Python Delta", "QA"],
+        ["AF01", "Abstract", "Agroforestry contribution", "%", "U", "75.63", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF01", "Abstract", "Arnstein participation", "ordinal", "U", "5", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF01", "Abstract", "Tree density", "trees/ha", "U", "1169.3", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF01", "Abstract", "Cocoa production", "kg/ha", "U", "367.4", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF03", "Table 2", "Sengon FmVT", "%", "U", "43.81", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF03", "Table 2", "Sengon FmVG", "%", "U", "18.02", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF03", "Table 2", "Sengon FmVGT", "%", "U", "19.6", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF03", "Table 2", "Vanilla FmVT", "%", "U", "78.97", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF03", "Table 2", "Vanilla FmVG", "%", "U", "41.42", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF03", "Table 2", "Vanilla FmVGT", "%", "U", "35.19", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF03", "Table 2", "Taro FmVT", "%", "U", "90.05", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF03", "Table 2", "Taro FmVG", "%", "U", "NA", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF03", "Table 2", "Taro FmVGT", "%", "U", "68.07", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF03", "Table 2", "Ginger FmVT", "%", "U", "NA", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF03", "Table 2", "Ginger FmVG", "%", "U", "90.05", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF03", "Table 2", "Ginger FmVGT", "%", "U", "71.31", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF03", "Table 5", "Ginger FmVT", "kg/ha", "U", "NA", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF03", "Table 5", "Ginger FmVG", "kg/ha", "U", "140", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF03", "Table 5", "Ginger FmVGT", "kg/ha", "U", "90", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF03", "Table 5", "Taro FmVT", "kg/ha", "U", "317.5", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF03", "Table 5", "Taro FmVG", "kg/ha", "U", "NA", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF03", "Table 5", "Taro FmVGT", "kg/ha", "U", "331.1", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF03", "Table 5", "Sengon FmVT", "m3/ha", "U", "219", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF03", "Table 5", "Sengon FmVG", "m3/ha", "U", "262.9", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF03", "Table 5", "Sengon FmVGT", "m3/ha", "U", "270.9", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF03", "p. 254", "LER FmVT", "ratio", "1", "0.64", "1", "Reference LER=1, not temporal baseline", "-0.36", "-36", "-0.36", "-36", "-0.36", "PASS"],
+        ["AF03", "p. 254", "LER FmVG", "ratio", "1", "1.04", "1", "Reference LER=1, not temporal baseline", "0.040000000000000036", "4.0000000000000036", "0.040000000000000036", "4.0000000000000036", "0.040000000000000036", "PASS"],
+        ["AF03", "p. 254", "LER FmVGT", "ratio", "1", "1.68", "1", "Reference LER=1, not temporal baseline", "0.6799999999999999", "68", "0.6799999999999999", "68", "0.6799999999999999", "PASS"],
+        ["AF03", "p. 254", "Revenue FmVGT", "IDR/ha/year", "U", "11851250", "1", "Costs not included", "U", "U", "U", "U", "U", "PASS"],
+        ["AF04", "Table 5", "Income estimate", "IDR/ha", "U", "2628528", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF04", "Table 5", "SE income", "IDR/ha", "U", "1503765", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF04", "Table 5", "p income", "probability", "U", "0.08047", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF04", "Table 5", "Fertilizer estimate", "kg/ha", "U", "-0.72156", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF04", "Table 5", "SE fertilizer", "kg/ha", "U", "0.27428", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF04", "Table 5", "p fertilizer", "probability", "U", "0.00852", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF05", "Table 5", "Cocoa productivity", "kg/ha", "U", "740.59", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF05", "Table 5", "Land productivity", "kg/ha", "U", "972.39", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF05", "Table 5", "Cocoa cost", "IDR/ha", "U", "8327871.94", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF05", "Table 5", "Cocoa income", "IDR/ha", "U", "40437128.29", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF05", "Table 5", "Land income", "IDR/ha", "U", "55150265.86", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF05", "Table 5", "R/C cocoa", "ratio", "U", "5.86", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF05", "Table 5", "R/C land", "ratio", "U", "7.69", "1", "Descriptive; non-causal", "U", "U", "U", "U", "U", "PASS"],
+        ["AF05", "Table 5", "Income boundary contrast", "IDR/ha", "40437128.29", "55150265.86", "1", "Different boundaries; not growth", "14713137.57", "36.385218714056215", "14713137.57", "36.385218714056215", "14713137.57", "PASS"],
+        ["AF05", "Abstract vs Table 5", "Income conflict", "IDR/ha", "50100000", "55150265.86", "1", "Open conflict; abstract rounded", "5050265.859999999", "10.080370978043911", "5050265.859999999", "10.080370978043911", "5050265.859999999", "PASS"],
+        ["AF02", "Table 5", "Preparation — Long Pahangai", "category", "NA", "Mf", "1", "Gender code, not score", "U", "U", "U", "U", "U", "PASS"],
+        ["AF02", "Table 5", "Preparation — Long Apari", "category", "NA", "Mf", "1", "Gender code, not score", "U", "U", "U", "U", "U", "PASS"],
+        ["AF02", "Table 5", "Clearing — Long Pahangai", "category", "NA", "Mf", "1", "Gender code, not score", "U", "U", "U", "U", "U", "PASS"],
+        ["AF02", "Table 5", "Clearing — Long Apari", "category", "NA", "M", "1", "Gender code, not score", "U", "U", "U", "U", "U", "PASS"],
+        ["AF02", "Table 5", "Burning — Long Pahangai", "category", "NA", "Mf", "1", "Gender code, not score", "U", "U", "U", "U", "U", "PASS"],
+        ["AF02", "Table 5", "Burning — Long Apari", "category", "NA", "M", "1", "Gender code, not score", "U", "U", "U", "U", "U", "PASS"],
+        ["AF02", "Table 5", "Nursery — Long Pahangai", "category", "NA", "F", "1", "Gender code, not score", "U", "U", "U", "U", "U", "PASS"],
+        ["AF02", "Table 5", "Nursery — Long Apari", "category", "NA", "mF", "1", "Gender code, not score", "U", "U", "U", "U", "U", "PASS"],
+        ["AF02", "Table 5", "Staking — Long Pahangai", "category", "NA", "Mf", "1", "Gender code, not score", "U", "U", "U", "U", "U", "PASS"],
+        ["AF02", "Table 5", "Staking — Long Apari", "category", "NA", "Mf", "1", "Gender code, not score", "U", "U", "U", "U", "U", "PASS"],
+        ["AF02", "Table 5", "Hole digging — Long Pahangai", "category", "NA", "Mf", "1", "Gender code, not score", "U", "U", "U", "U", "U", "PASS"],
+        ["AF02", "Table 5", "Hole digging — Long Apari", "category", "NA", "Mf", "1", "Gender code, not score", "U", "U", "U", "U", "U", "PASS"],
+        ["AF02", "Table 5", "Planting — Long Pahangai", "category", "NA", "MF", "1", "Gender code, not score", "U", "U", "U", "U", "U", "PASS"],
+        ["AF02", "Table 5", "Planting — Long Apari", "category", "NA", "MF", "1", "Gender code, not score", "U", "U", "U", "U", "U", "PASS"],
+        ["AF02", "Table 5", "Maintenance — Long Pahangai", "category", "NA", "M", "1", "Gender code, not score", "U", "U", "U", "U", "U", "PASS"],
+        ["AF02", "Table 5", "Maintenance — Long Apari", "category", "NA", "Mf", "1", "Gender code, not score", "U", "U", "U", "U", "U", "PASS"],
+        ["AF02", "Table 5", "Weeding — Long Pahangai", "category", "NA", "M", "1", "Gender code, not score", "U", "U", "U", "U", "U", "PASS"],
+        ["AF02", "Table 5", "Weeding — Long Apari", "category", "NA", "Mf", "1", "Gender code, not score", "U", "U", "U", "U", "U", "PASS"],
+        ["AF02", "Table 5", "Pruning — Long Pahangai", "category", "NA", "M", "1", "Gender code, not score", "U", "U", "U", "U", "U", "PASS"],
+        ["AF02", "Table 5", "Pruning — Long Apari", "category", "NA", "Mf", "1", "Gender code, not score", "U", "U", "U", "U", "U", "PASS"],
+        ["AF02", "Table 5", "Harvesting — Long Pahangai", "category", "NA", "M", "1", "Gender code, not score", "U", "U", "U", "U", "U", "PASS"],
+        ["AF02", "Table 5", "Harvesting — Long Apari", "category", "NA", "Mf", "1", "Gender code, not score", "U", "U", "U", "U", "U", "PASS"],
+        ["AF02", "Table 5", "Pod breaking — Long Pahangai", "category", "NA", "Mf", "1", "Gender code, not score", "U", "U", "U", "U", "U", "PASS"],
+        ["AF02", "Table 5", "Pod breaking — Long Apari", "category", "NA", "M", "1", "Gender code, not score", "U", "U", "U", "U", "U", "PASS"],
+        ["AF02", "Table 5", "Drying — Long Pahangai", "category", "NA", "F", "1", "Gender code, not score", "U", "U", "U", "U", "U", "PASS"],
+        ["AF02", "Table 5", "Drying — Long Apari", "category", "NA", "F", "1", "Gender code, not score", "U", "U", "U", "U", "U", "PASS"],
+        ["AF02", "Table 5", "Marketing — Long Pahangai", "category", "NA", "M", "1", "Gender code, not score", "U", "U", "U", "U", "U", "PASS"],
+        ["AF02", "Table 5", "Marketing — Long Apari", "category", "NA", "M", "1", "Gender code, not score", "U", "U", "U", "U", "U", "PASS"]
+      ],
+      "Master_AF": [
+        ["ID", "Case", "Dimension", "Indicator", "Unit", "Comparator", "Actual", "Boundary", "Evidence", "Notes", "Compatible", "DOI", "Arithmetic Delta", "Relative Change", "Valid Perf. Delta", "QA Python"],
+        ["AFD001", "AF01", "Metadata", "Farmers", "persons", "", "61", "Respondents", "ABSTRACT", "Not individual observations", "U", "https://doi.org/10.24259/fs.v6i1.13991", "UNKNOWN", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AFD002", "AF01", "Metadata", "Informants", "persons", "", "9", "Key informants", "ABSTRACT", "Not pooled with farmers", "U", "https://doi.org/10.24259/fs.v6i1.13991", "UNKNOWN", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AFD003", "AF01", "Ecology", "Tree density", "trees/ha", "", "1169.3", "Agroforestry", "ABSTRACT", "SD 668.3; not restoration proof", "U", "https://doi.org/10.24259/fs.v6i1.13991", "UNKNOWN", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AFD004", "AF01", "Production", "Reported optimal cocoa production", "kg/ha", "", "367.4", "Optimal density condition", "ABSTRACT", "SD 357.9", "U", "https://doi.org/10.24259/fs.v6i1.13991", "UNKNOWN", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AFD005", "AF01", "Ecology", "Density at optimal production", "trees/ha", "", "1253", "Optimal condition", "ABSTRACT", "Not universal threshold", "U", "https://doi.org/10.24259/fs.v6i1.13991", "UNKNOWN", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AFD006", "AF01", "Economy", "Income contribution", "%", "", "75.63", "Farmer income", "ABSTRACT", "Share, not growth", "U", "https://doi.org/10.24259/fs.v6i1.13991", "UNKNOWN", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AFD007", "AF01", "Social", "Arnstein participation", "ordinal level", "", "5", "Community", "ABSTRACT", "Placation; not percentage", "U", "https://doi.org/10.24259/fs.v6i1.13991", "UNKNOWN", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AFD008", "AF01", "Production", "Main commodities besides cocoa", "species", "", "13", "Agroforestry system", "ABSTRACT", "Reported count", "U", "https://doi.org/10.24259/fs.v6i1.13991", "UNKNOWN", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AFD009", "AF02", "Governance / livelihood", "Land tenure certainty", "qualitative", "", "", "Dayak community", "QUALITATIVE", "Improvement need; not measured failure", "U", "https://doi.org/10.24259/fs.v9i1.35066", "UNKNOWN", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AFD010", "AF02", "Governance / livelihood", "Access to capital", "qualitative", "", "", "Dayak community", "QUALITATIVE", "Improvement need; not measured failure", "U", "https://doi.org/10.24259/fs.v9i1.35066", "UNKNOWN", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AFD011", "AF02", "Governance / livelihood", "Institutional strengthening", "qualitative", "", "", "Dayak community", "QUALITATIVE", "Improvement need; not measured failure", "U", "https://doi.org/10.24259/fs.v9i1.35066", "UNKNOWN", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AFD012", "AF02", "Governance / livelihood", "Product quality", "qualitative", "", "", "Dayak community", "QUALITATIVE", "Improvement need; not measured failure", "U", "https://doi.org/10.24259/fs.v9i1.35066", "UNKNOWN", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AFD013", "AF02", "Governance / livelihood", "Productivity", "qualitative", "", "", "Dayak community", "QUALITATIVE", "Improvement need; not measured failure", "U", "https://doi.org/10.24259/fs.v9i1.35066", "UNKNOWN", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AFD014", "AF03", "Metadata", "Treatment combinations", "count", "", "3", "Sengon experiment", "ABSTRACT", "Design", "U", "https://doi.org/10.24259/fs.v7i2.25752", "UNKNOWN", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AFD015", "AF03", "Metadata", "Replications", "count", "", "3", "Sengon experiment", "ABSTRACT", "Design", "U", "https://doi.org/10.24259/fs.v7i2.25752", "UNKNOWN", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AFD016", "AF03", "Metadata", "Plots", "count", "", "9", "Sengon experiment", "ABSTRACT", "Design", "U", "https://doi.org/10.24259/fs.v7i2.25752", "UNKNOWN", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AFD017", "AF03", "Economy", "Reported additional revenue", "IDR/ha/year", "", "11851250", "Sengon experiment", "ABSTRACT", "Economic value estimate; not observed household income", "U", "https://doi.org/10.24259/fs.v7i2.25752", "UNKNOWN", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AFD018", "AF04", "Economy", "B/C ratio", "ratio", "5.76", "6.92", "Between-group", "PENDING", "Historical figure; table not yet checked", "U", "https://doi.org/10.55168/ssr2809-6029.2022.2005", "1.1600000000000001", "0.20138888888888892", "UNKNOWN", "PASS"],
+        ["AFD019", "AF04", "Production", "4C productivity", "kg/ha", "334", "343.4", "Between-group", "PENDING", "Historical figure; table not yet checked", "U", "https://doi.org/10.55168/ssr2809-6029.2022.2005", "9.399999999999977", "0.02814371257485023", "UNKNOWN", "PASS"],
+        ["AFD020", "AF04", "Production", "RA productivity", "kg/ha", "334", "712.5", "Between-group", "PENDING", "Historical figure; table not yet checked", "U", "https://doi.org/10.55168/ssr2809-6029.2022.2005", "378.5", "1.1332335329341316", "UNKNOWN", "PASS"],
+        ["AFD021", "AF05", "Economy", "Income", "IDR/ha", "40437128.29", "55150265.86", "Commodity vs land", "HISTORICAL CONFLICT", "D004; Not causal effect", "0", "https://doi.org/10.36956/rwae.v7i2.2707", "14713137.57", "0.36385218714056217", "INCOMPATIBLE", "PASS"],
+        ["AFD022", "AF05", "Economy", "R/C ratio", "ratio", "5.86", "7.69", "Commodity vs land", "HISTORICAL OBSERVED", "D005; Not causal effect", "0", "https://doi.org/10.36956/rwae.v7i2.2707", "1.83", "0.3122866894197952", "INCOMPATIBLE", "PASS"],
+        ["AFD023", "AF05", "Sustainability / production", "Cocoa productivity", "kg/ha", "", "740.59", "Commodity", "HISTORICAL OBSERVED", "D006; SD 398.08", "U", "https://doi.org/10.36956/rwae.v7i2.2707", "UNKNOWN", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AFD024", "AF05", "Sustainability / production", "Land-equivalent productivity", "kg/ha", "", "972.39", "Land", "HISTORICAL OBSERVED", "D007; SD 467.03", "U", "https://doi.org/10.36956/rwae.v7i2.2707", "UNKNOWN", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AFD025", "AF05", "Economy", "Cocoa cost", "IDR/ha", "", "8327871.94", "Commodity", "HISTORICAL OBSERVED", "D008; SD 4165299.91", "U", "https://doi.org/10.36956/rwae.v7i2.2707", "UNKNOWN", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AFD026", "AF05", "Economy", "Cocoa price", "IDR/kg", "", "65846.15", "Commodity", "HISTORICAL OBSERVED", "D009; SD 3219.57", "U", "https://doi.org/10.36956/rwae.v7i2.2707", "UNKNOWN", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AFD027", "AF05", "Sustainability / production", "MSA economy", "score", "", "69.3", "Farm enterprise", "HISTORICAL OBSERVED", "D010; Descriptive", "U", "https://doi.org/10.36956/rwae.v7i2.2707", "UNKNOWN", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AFD028", "AF05", "Sustainability / production", "MSA social", "score", "", "63.4", "Farm enterprise", "HISTORICAL OBSERVED", "D011; Descriptive", "U", "https://doi.org/10.36956/rwae.v7i2.2707", "UNKNOWN", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AFD029", "AF05", "Sustainability / production", "MSA technology", "score", "", "56", "Farm enterprise", "HISTORICAL OBSERVED", "D012; Descriptive", "U", "https://doi.org/10.36956/rwae.v7i2.2707", "UNKNOWN", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AFD030", "AF05", "Sustainability / production", "MSA institution", "score", "", "55.2", "Farm enterprise", "HISTORICAL OBSERVED", "D013; Descriptive", "U", "https://doi.org/10.36956/rwae.v7i2.2707", "UNKNOWN", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AFD031", "AF05", "Sustainability / production", "MSA ecology", "score", "", "", "Farm enterprise", "HISTORICAL CONFLICT", "D014; Conflict 70.45 vs 80.45", "U", "https://doi.org/10.36956/rwae.v7i2.2707", "UNKNOWN", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AFD032", "AF05", "Sustainability / production", "Overall MSA", "score", "", "62.87", "Farm enterprise", "HISTORICAL CLASSIFICATION CONFLICT", "D015; Inconsistent source category", "U", "https://doi.org/10.36956/rwae.v7i2.2707", "UNKNOWN", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AFD033", "AF05", "Sustainability / production", "Bean moisture content", "%", "", "26.44", "Product", "HISTORICAL OBSERVED", "D016; Reported standard 6.5–7.8%", "U", "https://doi.org/10.36956/rwae.v7i2.2707", "UNKNOWN", "UNKNOWN", "UNKNOWN", "PASS"]
+      ],
+      "Evidence_103": [
+        ["ID", "Indicator", "Value", "Unit", "Locator", "URL"],
+        ["AF01", "Average owned land", "0.16", "ha", "p248", "https://doi.org/10.24259/fs.v6i1.13991"],
+        ["AF01", "Land <=0.1 ha", "71", "%", "p248", "https://doi.org/10.24259/fs.v6i1.13991"],
+        ["AF01", "Landless", "2", "persons", "p248", "https://doi.org/10.24259/fs.v6i1.13991"],
+        ["AF01", "Agroforestry income", "75.63", "%", "Fig 5", "https://doi.org/10.24259/fs.v6i1.13991"],
+        ["AF01", "Owned land income", "12.09", "%", "Fig 5", "https://doi.org/10.24259/fs.v6i1.13991"],
+        ["AF01", "Non-farm income", "12.28", "%", "Fig 5", "https://doi.org/10.24259/fs.v6i1.13991"],
+        ["AF04", "Households", "408", "households", "Abstract", "https://doi.org/10.55168/ssr2809-6029.2022.2005"],
+        ["", "Total composition", "100", "", "", ""]
+      ],
+      "Conflict_105": [
+        ["Case", "Conflict", "Decision"],
+        ["AF05", "50.1 million vs 55.15 million", "Open; do not choose unilaterally"],
+        ["AF05", "70.45 vs 80.45 ecology index", "Figure requires inspection"],
+        ["AF03", "FmVT cited twice in revenue", "Do not attribute 7,936,250 to FmVG without confirmation"],
+        ["AF01", "367.4 vs 458.1 at optimal density", "Distinguish observed and predicted statistics; inspect figure"],
+        ["AF01", "Year 2000 cover: 24.2 vs 24.4", "Open historical conflict"]
+      ],
+      "Claims_105": [
+        ["Case", "Claim", "q", "e", "gf", "s", "t", "F22", "Python", "QA"],
+        ["AF01", "Reported 75.63% contribution", "1", "1", "NA", "1", "NA", "VERIFIED", "VERIFIED", "PASS"],
+        ["AF01", "Overall success", "U", "U", "U", "1", "U", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AF02", "Gender equality", "U", "U", "U", "1", "U", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AF03", "LER FmVGT >1", "1", "1", "NA", "1", "NA", "VERIFIED", "VERIFIED", "PASS"],
+        ["AF03", "Success of all crops", "U", "U", "U", "1", "U", "UNKNOWN", "UNKNOWN", "PASS"],
+        ["AF04", "Income significant at 5%", "0", "1", "NA", "1", "NA", "REJECTED", "REJECTED", "PASS"],
+        ["AF05", "Causal from boundary contrast", "U", "U", "NA", "0", "NA", "REJECTED", "REJECTED", "PASS"],
+        ["AF05", "Overall sustainability", "U", "U", "U", "1", "U", "UNKNOWN", "UNKNOWN", "PASS"]
+      ],
+      "Sources": [
+        ["ID", "Authors", "Year", "Location", "Method", "Status", "DOI"],
+        ["AF01", "Murniati et al.", "2022", "Tahura WAR Lampung", "Survey, interviews", "Official abstract", "https://doi.org/10.24259/fs.v6i1.13991"],
+        ["AF02", "Wiati et al.", "2025", "Mahakam Ulu", "Triangulation, SWOT, gender", "Official abstract", "https://doi.org/10.24259/fs.v9i1.35066"],
+        ["AF03", "Nandini et al.", "2023", "Central Lombok", "CRD, ANOVA, DMRT", "Official abstract", "https://doi.org/10.24259/fs.v7i2.25752"],
+        ["AF04", "Ismono et al.", "2022", "Lampung", "Historical data", "Pending re-verification", "https://doi.org/10.55168/ssr2809-6029.2022.2005"],
+        ["AF05", "Evizal et al.", "2026", "Lampung", "Historical data", "Open conflict", "https://doi.org/10.36956/rwae.v7i2.2707"]
+      ]
+    };
+
+    const ds = $('dataset'), search = $('searchdata');
+    for (const k of Object.keys(repository)) {
+      let o = document.createElement('option');
+      o.value = o.textContent = k;
+      ds.append(o);
+    }
+
+    function filtered() {
+      const q = search.value.toLowerCase();
+      return repository[ds.value].filter((r, i) => i === 0 || r.join(' ').toLowerCase().includes(q));
+    }
+
+    function renderData() {
+      let rows = filtered(), table = $('datatable');
+      table.replaceChildren();
+      rows.forEach((r, i) => {
+        let tr = table.insertRow();
+        tr.className = i === 0
+          ? 'sticky top-0 bg-forest-900 text-white uppercase tracking-wider text-[11px]'
+          : 'border-b border-emerald-900/10 hover:bg-forest-50/70';
+        r.forEach(v => {
+          let c = document.createElement(i === 0 ? 'th' : 'td');
+          c.className = i === 0 ? 'px-3 py-2.5 font-semibold whitespace-nowrap' : 'px-3 py-2 text-slate-800 whitespace-nowrap';
+          c.textContent = v;
+          tr.append(c);
+        });
+      });
+      $('rowcount').textContent = `${rows.length - 1} data records displayed (${rows.length} rows including header)`;
+    }
+
+    ds.onchange = search.oninput = renderData;
+    renderData();
+
+    $('csv').onclick = () => {
+      let csv = filtered().map(r => r.map(v => '"' + String(v).replace(/^[=+@-](?![0-9])/, "'$&").replaceAll('"', '""') + '"').join(',')).join('\r\n');
+      let a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+      a.download = ds.value + '.csv';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      toast(`Exported ${ds.value}.csv`);
+    };
+
+    // Primary Evidence Reconciliation — RC3
+    const reconciliation = [
+      ["C01", "AF05", "Abstract and conclusion vs Table 5, p.289", "50.1 million vs 55,150,265.86 IDR/ha", "UNRESOLVED SOURCE", "Retain both; table-specific descriptive claim only; no causal income change."],
+      ["C02", "AF05", "Figure 2 p.290 and text p.289", "70.45 vs extracted 80.45", "RESOLVED EXTRACTION", "Use 70.45; 80 is axis tick overlapping label."],
+      ["C03", "AF03", "Methods PDF p.4; Table 5 p.253; results p.254", "FmVFT/FmVGT; FmVT repeated for 7,936,250", "PARTIAL", "Normalize four-species label to FmVGT; do not assign ambiguous revenue to FmVG."],
+      ["C04", "AF01", "Abstract; Table 4 p.257; Appendix p.267", "367.4 vs 458.1 kg/ha", "RESOLVED SCOPE", "367.4 overall mean; 458.1 subgroup mean at 1253 trees/ha; no proven optimum."],
+      ["C05", "AF01", "Figure 2 and narrative p.249", "24.4 vs 24.2 percent", "UNRESOLVED SOURCE", "Retain both; use 5428.74 ha for area-specific claim; exclude disputed percentage."],
+      ["C06", "AF05", "Methods PDF p.5; abstract and discussion", "62.87 classified moderate; methods >60–80 sustainable", "UNRESOLVED SOURCE", "Retain numerical index; exclude categorical claim pending author clarification."]
+    ];
+
+    function dispBadge(d) {
+      if (d === 'UNRESOLVED SOURCE') return 'bg-rose-100 text-rose-900 border-rose-200';
+      if (d === 'RESOLVED EXTRACTION' || d === 'RESOLVED SCOPE') return 'bg-emerald-100 text-emerald-900 border-emerald-200';
+      return 'bg-amber-100 text-amber-900 border-amber-200';
+    }
+
+    $('reconciliation-body').innerHTML = reconciliation.map(r => `
+      <tr class="hover:bg-forest-50/70">
+        <td class="px-3.5 py-3 mono font-bold text-forest-900 whitespace-nowrap">${r[0]}</td>
+        <td class="px-3.5 py-3 mono font-semibold text-forest-800 whitespace-nowrap">${r[1]}</td>
+        <td class="px-3.5 py-3 text-slate-700">${r[2]}</td>
+        <td class="px-3.5 py-3 text-slate-900 font-medium">${r[3]}</td>
+        <td class="px-3.5 py-3 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full border text-[10px] font-bold ${dispBadge(r[4])}">${r[4]}</span></td>
+        <td class="px-3.5 py-3 text-slate-700">${r[5]}</td>
+      </tr>`).join('');
+
+    $('download-reconciliation').onclick = () => {
+      const header = ["ID", "Case", "Source locator", "Discrepancy", "Disposition", "Decision"];
+      const csv = [header, ...reconciliation].map(r => r.map(v => '"' + String(v).replaceAll('"', '""') + '"').join(',')).join('\r\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+      a.download = 'reconciliation.csv';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      toast('Downloaded reconciliation.csv');
+    };
+
+    // Active navigation highlighting on scroll
+    const sections = [...document.querySelectorAll('main section[id]')];
+    const navLinks = [...document.querySelectorAll('#main-nav a')];
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, { rootMargin: '-20% 0px -65% 0px' });
+    sections.forEach(sec => observer.observe(sec));
+  </script>
+</body>
+</html>
